@@ -1,0 +1,90 @@
+📊 Dataset Description — Smart Meter Energy Consumption Dataset
+
+
+📌 Overview
+
+This dataset consists of 10,000,000 (10M) synthetic smart meter records designed to simulate real-world energy consumption patterns in an IoT-enabled smart grid environment. The dataset captures temporal, electrical, and environmental attributes to support large-scale energy forecasting and analytics.
+
+
+📐 Dataset Shape
+Total Samples: 10,000,000
+Total Features: 12
+
+
+
+🧩 Feature Description
+Feature Name	Type	Description
+timestamp	datetime	Date and time of the energy measurement
+meter_id	categorical	Unique identifier for each smart meter
+location	categorical	Geographical location or region of the meter
+energy_consumption_kWh	numerical	Energy consumed (kilowatt-hour), target variable
+voltage_V	numerical	Voltage level of the system (Volts)
+current_A	numerical	Current flow (Amperes)
+power_factor	numerical	Ratio of real power to apparent power
+temperature_C	numerical	Ambient temperature (°C)
+humidity_pct	numerical	Relative humidity (%)
+rainfall_mm	numerical	Rainfall level (mm)
+day_of_week	categorical	Day index (0–6 representing weekday)
+hour	numerical	Hour of the day (0–23)
+🎯 Target Variable
+energy_consumption_kWh
+Represents the amount of electricity consumed
+Used for regression-based forecasting
+
+
+🔗 Correlation Analysis (Key Insights)
+🔥 Strong Relationships
+current_A ↔ energy_consumption_kWh: 0.789
+✔ Strong positive correlation
+Indicates higher current leads to higher energy usage
+hour ↔ energy_consumption_kWh: 0.427
+✔ Moderate correlation
+Reflects daily usage patterns (peak hours)
+humidity_pct ↔ energy_consumption_kWh: 0.397
+✔ Moderate correlation
+Suggests environmental impact on energy demand
+
+⚠️ Negative Relationship
+power_factor ↔ current_A: -0.594
+✔ Strong negative correlation
+Indicates inefficiency in power usage
+🧊 Weak/No Correlation
+voltage_V ↔ energy: ~0
+temperature_C ↔ energy: ~0.048
+day_of_week ↔ energy: ~0.013
+
+✔ These features have minimal direct influence
+
+🚫 Missing / Invalid Feature
+rainfall_mm: NaN correlation
+❗ Indicates:
+Either constant values
+Or missing/zero variance
+
+✔ Recommendation:
+
+Drop OR re-engineer this feature
+🧠 Data Characteristics
+✔ Large-scale (Big Data compatible)
+✔ Mixed feature types (categorical + numerical)
+✔ Time-series structure (timestamp, hour)
+✔ Environmental + electrical integration
+✔ Suitable for:
+Regression
+Time-series forecasting
+Feature importance analysis
+
+⚙️ Preprocessing Notes
+Label encoding applied to:
+meter_id
+location
+Feature engineering:
+Lag features (e.g., previous hour consumption)
+Rolling averages (e.g., 24-hour mean)
+Scaling:
+Applied for ML model stability
+
+🚀 Summary
+
+👉
+This dataset provides a high-dimensional, large-scale simulation of smart grid energy consumption, enabling the development and evaluation of scalable machine learning models within distributed environments such as Hadoop.
