@@ -1,0 +1,57 @@
+# =========================================
+# SYSTEM / ENVIRONMENT REQUIREMENTS
+# =========================================
+
+# Virtualization
+VirtualBox >= 6.1
+
+# Operating System
+Ubuntu 24.04 LTS
+
+# Java (Required for Hadoop & Drill)
+OpenJDK 8 or 11
+
+# =========================================
+# BIG DATA FRAMEWORK
+# =========================================
+
+# Apache Hadoop (HDFS + YARN)
+Hadoop >= 3.3
+
+# Apache Drill (SQL Engine)
+Apache Drill >= 1.20
+
+# =========================================
+# HADOOP CONFIGURATION
+# =========================================
+
+# HDFS (Storage Layer)
+HDFS enabled
+
+# YARN (Resource Manager)
+YARN enabled
+
+# =========================================
+# DRILL CONFIGURATION
+# =========================================
+
+# DFS Storage Plugin (must be enabled)
+dfs.storage.plugin = enabled
+
+# CSV Format Support
+csv.format = enabled
+extractHeader = true
+
+# =========================================
+# PYTHON REQUIREMENTS (for scripts)
+# =========================================
+
+pandas>=1.5.0
+numpy>=1.21.0
+
+# =========================================
+# OPTIONAL (for analysis / visualization)
+# =========================================
+
+matplotlib>=3.5.0
+seaborn>=0.11.0
